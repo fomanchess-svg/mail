@@ -329,7 +329,6 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
 .file-footer{
   padding:0 5.55cqi max(3.2cqi,env(safe-area-inset-bottom));text-align:center;
 }
-.file-host{color:#b4b5ba;font-size:clamp(.72rem,3.4cqi,.91rem);margin-bottom:2.45cqi}
 .file-open{
   display:grid;place-items:center;width:100%;min-height:max(44px,13.33cqi);
   background:#ffdf65;color:#17150c;font-weight:600;font-size:clamp(.84rem,3.85cqi,1.12rem);
@@ -340,7 +339,7 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
 @media (max-height:520px){
   .file-stage{padding:.75rem 0}
   .file-heading{min-height:2.85rem}
-  .file-count,.file-host{margin-block:.34rem}
+  .file-count{margin-block:.34rem}
   .file-footer{padding-bottom:max(.3rem,env(safe-area-inset-bottom))}
   .file-open{min-height:44px}
 }
@@ -579,12 +578,15 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
           <circle cx="12" cy="5.2" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18.8" r="2"/>
         </svg>
       </summary>
-      <div class="file-info"><div id="file-fullname"></div><span id="file-size"></span></div>
+      <div class="file-info">
+        <div id="file-fullname"></div>
+        <span id="file-size"></span>
+        <span id="file-host">Яндекс Диск · disk.yandex.ru</span>
+      </div>
     </details>
   </header>
   <div class="file-stage"><div class="file-card" aria-hidden="true"></div></div>
   <footer class="file-footer">
-    <div class="file-host" id="file-host">Яндекс Диск · disk.yandex.ru</div>
     <a class="file-open" href="https://disk.yandex.ru/d/J24opzipciZ0Mw" rel="noreferrer" aria-describedby="file-host">Открыть</a>
     <div class="file-count">1 из 1</div>
   </footer>
