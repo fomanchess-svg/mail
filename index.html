@@ -25,11 +25,11 @@ main{max-width:30rem;margin:0 auto;min-height:calc(100vh + 6rem);min-height:calc
 .ico{width:1.7rem;height:1.7rem;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .top .ico { width:1.5rem; height:1.5rem; stroke-linecap:butt; flex:none; }
 .top [data-menu] { cursor:pointer; }
-.month{margin:1rem 1rem .5rem;color:var(--sub);font-size:1.1rem}
+.month,.sent-group h2{margin:1rem 1rem .5rem;color:var(--sub);font-size:1.1rem}
 .row{display:flex;gap:.8rem;margin:0 .45rem;padding:.8rem;background:var(--card);border-radius:1.1rem}
 .av{flex:none;width:3.1rem;height:3.1rem;border-radius:50%;background:var(--lime);color:#2a3300;display:grid;place-items:center;font-size:1.25rem;font-weight:500}
-.rl{flex:1;min-width:0}
-.r1{display:flex;gap:.5rem;align-items:center}
+.rl,.sent-body{flex:1;min-width:0}
+.r1,.sent-heading{display:flex;gap:.5rem;align-items:center}
 .nm{flex:1;font-size:1.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dt{color:var(--sub);font-size:.95rem;white-space:nowrap}
 .bm{width:.77rem;height:1rem;background:var(--alert);border-radius:.23rem .23rem .07rem .07rem;clip-path:polygon(0 0,100% 0,100% 100%,91% 100%,50% 79%,9% 100%,0 100%);flex:none}
@@ -217,18 +217,19 @@ details.hd[open]~.quick{background:#1c1b20}
 .note{margin:.9rem 1rem 0;padding:.5rem .7rem;border:1px solid #7a5444;border-radius:.6rem;background:#352c2d;color:#ffd2be;font-size:.8rem}
 .wm{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.16;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='170'><text x='130' y='95' text-anchor='middle' transform='rotate(-28 130 85)' font-family='Arial' font-weight='700' font-size='24' fill='%23ffd2be'></text></svg>")}
-/* inbox + drawer */
-.rowi{display:flex;gap:.8rem;padding:.9rem 1rem}
-.avc{flex:none;width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;font-size:.94rem;color:#fff;font-weight:400}
+/* Одинаковый масштаб списков и переносы текста на телефоне. */
+#inbox,#sent{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.rowi,.sent-line{display:flex;gap:.8rem;padding:.9rem 1rem}
+.avc,.sent-avatar{flex:none;width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;font-size:.94rem;color:#fff;font-weight:400}
 svg.avc{display:block}
 .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--alert);margin-right:.4rem;vertical-align:.13rem}
-.rowi .nm,.rowi .sb{font-size:1rem;font-weight:700;line-height:1.25}
-.rowi .dt{font-size:.85rem;color:#8f8c92}
+.rowi .nm,.rowi .sb,.sent-who,.sent-subject{font-size:1rem;font-weight:700;line-height:1.25}
+.rowi .dt,.sent-heading time{font-size:.85rem;color:#8f8c92}
 .rowi .sb{display:block}
-.rowi .pv,.ad .pv{color:#bfbec4;font-size:.89rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rowi .pv,.ad .pv,.sent-snippet{color:#bfbec4;font-size:.89rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rowi .att2{display:flex;align-items:center;gap:.24rem;color:#bfbec4;margin-top:.48rem;font-size:.88rem}
 .rowi .att2 .ico{width:1.04rem;height:1.04rem;stroke:currentColor;stroke-width:2.3}
-.cnt{flex:none;align-self:center;min-width:2rem;padding:.17rem .47rem;border-radius:1rem;background:#3b3a41;color:#c6c5cb;text-align:center;font-size:.84rem;font-weight:600}
+.cnt,.sent-count span{flex:none;align-self:center;min-width:2rem;padding:.17rem .47rem;border-radius:1rem;background:#3b3a41;color:#c6c5cb;text-align:center;font-size:.84rem;font-weight:600}
 .drawer{position:fixed;inset:0;z-index:4;display:none}
 .drawer.open{display:block}
 .drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.55)}
@@ -343,16 +344,75 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
   .file-footer{padding-bottom:max(.3rem,env(safe-area-inset-bottom))}
   .file-open{min-height:44px}
 }
+/* Отправленные. Шапка, аватары, текст и отступы используют общие правила со Входящими. */
+main:has(#sent.on){min-height:0;height:100vh;height:100dvh}
+#sent{min-height:0;min-width:0;--file-width:9rem;--file-icon:2rem}
+#sent.on ~ .tabs{flex:none}
+#sent .top{flex:none;box-shadow:inset 0 -1px #514f55}
+#sent .top h1{min-width:0}
+#sent .top button{font:inherit;display:grid;flex:none;place-items:center;border:0;background:none;color:inherit;width:2.75rem;height:2.75rem;margin:-.625rem;padding:0;cursor:pointer}
+#sent .top button span{display:flex}
+#sent-search{flex:1;min-width:0;max-width:100%;background:#36353b;color:var(--text);border:0;border-radius:.65rem;margin-block:-.45rem;padding:.52rem .65rem;font:inherit}
+#sent-search::placeholder{color:#c2c0c6}
+#sent-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:5rem;scroll-padding-block:1rem 5rem}
+#sent-scroll::-webkit-scrollbar,.sent-files::-webkit-scrollbar{display:none}
+#sent-scroll:focus-visible{outline-offset:-3px}
+.sent-group h2{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:0 .65rem;font-weight:400}
+.sent-group h2 small{font-size:.78rem;color:#b6b4bd}
+.sent-item{display:block;position:relative;min-width:0;scroll-margin:.45rem 0;color:#c5c4cb}
+.sent-line{align-items:flex-start;list-style:none}
+.sent-line::-webkit-details-marker{display:none}
+.sent-item summary,.sent-focus{cursor:pointer}
+.sent-body{display:block}
+.sent-who,.sent-subject{min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sent-who{flex:1}
+.sent-heading time{flex:none;white-space:nowrap}
+.sent-count{display:flex;justify-content:flex-end;margin-top:-1.25rem;min-height:1.25rem}
+.with-count .sent-subject{margin-right:2.5rem}
+.sent-unread .sent-who,.sent-unread .sent-subject{color:var(--text)}
+.sent-files{display:flex;gap:.4rem;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;margin-top:.48rem}
+.sent-file{display:flex;align-items:center;flex:0 0 var(--file-width);gap:.4rem;min-height:3rem;border:1px solid #505057;border-radius:.75rem;padding:.4rem;font-size:.8rem;line-height:1.22;color:#e0dfe5}
+.sent-file>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sent-ext{display:grid;flex:none;place-items:center;width:var(--file-icon);height:var(--file-icon);background:#313036;color:#bcbac2;border-radius:.3rem;line-height:1;font-weight:600;font-size:.73rem}
+.sent-ext.pdf{background:#f35457;color:white}
+.sent-ext.cloud{background:#59a8f4;color:white;position:relative;padding:0 .18rem .16rem 0;justify-items:end;align-items:end;font-weight:500;font-size:.5rem}
+.sent-ext.cloud svg{width:1.28rem;height:.92rem;position:absolute;left:.18rem;top:.19rem;fill:white}
+.sent-images .sent-file{flex-basis:5rem;justify-content:center;background:#3c3c44;gap:.25rem;color:#d6d6de}
+.sent-images .ico{stroke:currentColor;stroke-width:1.6;width:1.04rem;height:1.04rem}
+.sent-demo{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;color:#adceff;font-size:.84rem;letter-spacing:0}
+.sent-demo::after{content:"";border-right:1.5px solid;border-bottom:1.5px solid;width:.4rem;height:.4rem;margin:-.25rem .1rem 0 auto;transform:rotate(45deg)}
+.sent-item[open] .sent-demo::after{transform:rotate(225deg);margin-top:.12rem}
+.sent-item[open]{background:#2c2c33}
+.sent-item[open] .sent-snippet{display:none}
+.sent-item[open] .sent-who,.sent-item[open] .sent-subject{white-space:normal;overflow-wrap:anywhere}
+.sent-copy{margin:0 1rem 0 4.55rem;padding:.68rem 0 1rem;font-size:.89rem;line-height:1.43;border-top:1px solid #474752;color:#e0dfe3}
+.sent-copy p{margin:0}
+.sent-copy p+p{margin-top:.7rem}
+.sent-focus{margin:.3rem .375rem .55rem;background:#503731;border-radius:.75rem;color:#d3cbca}
+.sent-focus .sent-line{padding-inline:.625rem}
+.sent-focus .sent-heading time{color:#c0aaa2}
+.sent-focus .sent-avatar{background:#90939d;color:#fff}
+.sent-focus .bm{display:block}
+.sent-focus .sent-file{width:var(--file-width);max-width:100%;margin-top:.48rem;border-color:#86675e}
+.sent-file .zipico{width:var(--file-icon);height:var(--file-icon)}
+.sent-status{display:block;color:#ffdac7;font-size:.88rem;line-height:1.32;margin-top:.4rem;letter-spacing:0}
+.sent-jump{display:inline-flex;align-items:center;gap:.37rem;margin-top:.4rem;font-size:.88rem;font-weight:500;color:#ffac86}
+.sent-jump .ico{width:1rem;height:1rem;stroke:currentColor}
+#sent-empty{color:#bfbfc6;text-align:center;padding:2rem 1rem}
+.sent-footnote{font-size:.79rem;color:#b2b0b9;margin:.8rem 1rem .6rem;line-height:1.5}
+#sent .sent-focus:focus-visible,#sent .sent-line:focus-visible{outline-offset:-3px}
+.sent-item[open] .sent-heading{flex-wrap:wrap;align-items:baseline;gap:.15rem .55rem}
+.sent-item[open] .sent-who{flex:1 0 auto;max-width:100%}
+.sent-item[open] .sent-heading time{margin:0 0 .18rem}
 </style>
 </head>
 <body>
 <div class="wm" aria-hidden="true"></div>
 <main>
-
 <!-- Экран 2: письмо -->
 <section class="screen" id="mail" hidden aria-label="Письмо">
   <div class="nav">
-    <a href="#" data-go="list" role="button" aria-label="Назад к списку"><svg class="ico" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a>
+    <a id="mail-back" href="#list" data-go="list" role="button" aria-label="Назад в «Важные»"><svg class="ico" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a>
     <span class="sp"></span>
     <svg class="ico" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg>
     <svg class="ico" viewBox="0 0 24 24" style="opacity:.5"><path d="m5 9 7 7 7-7"/></svg>
@@ -442,7 +502,7 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
       </span>
     </div>
   </div>
-</section>
+ </section>
 
 <!-- Экран 0: Входящие -->
 <section class="screen on" id="inbox" aria-label="Входящие">
@@ -564,6 +624,222 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
     <span class="pv">Ваш чек находится во вложении.</span><span class="att2"><svg class="ico" viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>С вложениями</span></span></div>
 </section>
 
+<section class="screen" id="sent" hidden aria-label="Отправленные">
+  <div class="top">
+    <button type="button" data-menu aria-label="Меню"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <h1 id="sent-title">Отправленные</h1>
+    <input type="search" id="sent-search" placeholder="Поиск в отправленных" aria-label="Найти письмо" autocomplete="off" hidden>
+    <button type="button" id="sent-find" aria-expanded="false" aria-controls="sent-search" aria-label="Поиск в отправленных">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7.6"/><path d="M16 16l5.7 5.7"/></svg></span>
+      <span hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></span>
+    </button>
+  </div>
+  <div id="sent-scroll" role="region" aria-label="Хронология писем" tabindex="0">
+    <div id="sent-empty" role="status" hidden>Писем по этому запросу нет</div>
+<div class="sent-group"><h2>Июнь 2025</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#48afe8">SN</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">tehc.snab@yandex.ru</span><time datetime="2025-06-23">23 июн. 2025</time></span>
+      <span class="sent-subject">Re: Спецификация к договору</span><span class="sent-snippet">В последней строке оставил 12 комплектов вместо 10. Доставку вынес отдельно. Посмотрите, пожалуйста, всё ли верно.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Спецификация № 2</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>В последней строке оставил 12 комплектов вместо 10. Доставку вынес отдельно. Посмотрите, пожалуйста, всё ли верно.</p><p>Александр</p></div></details>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#48afe8">SN</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">tehc.snab@yandex.ru@yandex.ru</span><time datetime="2025-06-19">19 июн. 2025</time></span>
+      <span class="sent-subject">Fwd: Договор поставки</span><span class="sent-snippet">Добрый день! Пересылаю проект договора. В приложении пока указал только первую партию. Сроки по второй уточню в понедельник.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Проект договора</span></span><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Перечень позиций</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Добрый день! Пересылаю проект договора. В приложении пока указал только первую партию. Сроки по второй уточню в понедельник.</p><p>С уважением, Александр</p></div></details>
+</div>
+<div class="sent-group"><h2>Апрель 2025</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#39878d">KP</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">krpg_brus@mail.ru</span><time datetime="2025-04-10">10 апр. 2025</time></span>
+      <span class="sent-subject">Re: КП на беседку</span><span class="sent-snippet">Посчитайте, пожалуйста, ещё один вариант без настила. Размеры те же, 3 на 4 метра. На эскизе отметил, с какой стороны нужен вход.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Беседка 3 × 4 м</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Посчитайте, пожалуйста, ещё один вариант без настила. Размеры те же, 3 на 4 метра. На эскизе отметил, с какой стороны нужен вход.</p><p>Спасибо, Александр</p></div></details>
+</div>
+<div class="sent-group"><h2>Январь 2025</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#9b70b7">ZA</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">zakaz_bt102@gmail.com</span><time datetime="2025-01-29">29 янв. 2025</time></span>
+      <span class="sent-subject">Re: Заказ № 5184 принят</span><span class="sent-snippet">Можно забрать со склада самовывозом? В заказе по ошибке выбрал доставку. Номер заказа виден на скриншоте.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext jpg">JPG</span><span>Заказ 5184</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Можно забрать со склада самовывозом? В заказе по ошибке выбрал доставку. Номер заказа виден на скриншоте.</p><p>Александр</p></div></details>
+</div>
+<div class="sent-group"><h2>Ноябрь 2024</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#b35a36">TP</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">tehplan112468@rambler.ru</span><time datetime="2024-11-15">15 нояб. 2024</time></span>
+      <span class="sent-subject">Fwd: Технический паспорт</span><span class="sent-snippet">Пересылаю техпаспорт целиком. В первом скане не было страницы с размерами. Чертёж приложил отдельно, чтобы можно было распечатать на А3.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext cloud"><svg class="dsk" viewBox="0 0 117 80" fill="currentColor" aria-hidden="true">
+          <path d="M20 30C23 13 38 0 54 0C61 0 68 3 74 8C55 14 36 22 20 30Z"/>
+          <path fill-rule="evenodd" d="M0 67C3 48 36 27 65 19C88 13 110 12 115 21C123 34 104 54 78 65C53 78 22 84 7 77C2 75 0 71 0 67Z
+            M35 67C35 56 54 44 72 40C83 37 90 39 90 45C90 55 74 65 57 69C44 73 35 73 35 67Z"/>
+        </svg>PDF</span><span>Техпаспорт</span></span><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Чертёж А3</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Пересылаю техпаспорт целиком. В первом скане не было страницы с размерами. Чертёж приложил отдельно, чтобы можно было распечатать на А3.</p><p>Александр</p></div></details>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#b35a36">TP</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">tehplan112468@rambler.ru</span><time datetime="2024-11-13">13 нояб. 2024</time></span>
+      <span class="sent-subject">Re: Форма заявления</span><span class="sent-snippet">Добрый день! Подскажите, в этой форме указывать заводской номер или номер из техпаспорта? Нужную графу выделил жёлтым.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Форма заявления</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Добрый день! Подскажите, в этой форме указывать заводской номер или номер из техпаспорта? Нужную графу выделил жёлтым.</p><p>С уважением, Александр</p></div></details>
+</div>
+<div class="sent-group"><h2>Август 2024</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#e54548">DR</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">bashdorogi333@mail.ru</span><time datetime="2024-08-22">22 авг. 2024</time></span>
+      <span class="sent-subject">Fwd: Ямочный ремонт</span><span class="sent-snippet">Ирина, в первом архиве фотографии проезда к складу, во втором — площадки у ворот. В смете эти участки лучше указать отдельно.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext rar">RAR</span><span>Проезд к складу</span></span><span class="sent-file"><span class="sent-ext cloud"><svg class="dsk" viewBox="0 0 117 80" fill="currentColor" aria-hidden="true">
+          <path d="M20 30C23 13 38 0 54 0C61 0 68 3 74 8C55 14 36 22 20 30Z"/>
+          <path fill-rule="evenodd" d="M0 67C3 48 36 27 65 19C88 13 110 12 115 21C123 34 104 54 78 65C53 78 22 84 7 77C2 75 0 71 0 67Z
+            M35 67C35 56 54 44 72 40C83 37 90 39 90 45C90 55 74 65 57 69C44 73 35 73 35 67Z"/>
+        </svg>RAR</span><span>У ворот</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Ирина, в первом архиве фотографии проезда к складу, во втором — площадки у ворот. В смете эти участки лучше указать отдельно.</p><p>Александр</p></div></details>
+</div>
+<div class="sent-group"><h2>Март 2024</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#d89823">CH</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">vaschess.game@gmail.com</span><time datetime="2024-03-25">25 мар. 2024</time></span>
+      <span class="sent-subject">Re: Доступ к покупке</span><span class="sent-snippet">Добрый день! Уроки по эндшпилю открываются, а у задач к третьему уроку снова стоит кнопка «Купить». Прикладываю снимок экрана.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext png">PNG</span><span>Задачи к уроку 3</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Добрый день! Уроки по эндшпилю открываются, а у задач к третьему уроку снова стоит кнопка «Купить». Прикладываю снимок экрана.</p><p>Александр</p></div></details>
+</div>
+<div class="sent-group"><h2>Февраль 2024</h2>
+<a class="sent-item sent-focus" id="sent-important" data-source="reconstruction" data-go="mail" href="#mail" aria-label="1 февраля 2024, Важное. Открыть письмо">
+    <span class="sent-line">
+      <span class="sent-avatar">МА</span>
+      <span class="sent-body">
+        <span class="sent-heading"><span class="sent-who">makulova1106@mail.ru</span><time datetime="2024-02-01">01 февр. 2024</time><i class="bm" role="img" aria-label="Важное" title="Важное"></i></span>
+        <span class="sent-subject">от Салихова Александра Юрьевича</span>
+        <span class="sent-file"><svg class="zipico" viewBox="0 0 260 260" role="img" aria-label="ZIP">
+            <rect x="1" y="1" width="258" height="258" rx="32"/>
+            <path fill-rule="evenodd" d="M33 122C33 105 50 89 58 75C69 48 87 32 112 32
+              C128 32 131 39 145 39C167 39 195 40 195 61
+              C194 81 166 111 132 128C98 146 33 155 33 122Z
+              M47.5 121C47.5 108 77 83 108 68C139 53.5 181 48.5 181 62
+              C181 79 154 105 124 119C89 137 47.5 137 47.5 121Z"/>
+            <ellipse cx="116.5" cy="100" rx="41" ry="14.2" transform="rotate(-26 116.5 100)"/>
+            <path fill-rule="evenodd" d="M131 173H165V179L141 212H165V218H131V212L155 179H131Z
+              M173 173H181V218H173Z
+              M192 173H209C219 173 225 178 225 186.5S219 200 209 200H200V218H192Z
+              M200 179V194H208C214 194 217 191 217 186.5S214 179 208 179Z"/>
+          </svg><span>сведения по супруге ид…</span></span>
+      </span>
+    </span>
+  </a>
+</div>
+<div class="sent-group"><h2>Январь 2024</h2>
+<details class="sent-item" data-source="demo"><summary class="sent-line">
+    <span class="sent-avatar" style="background:#4388f3">PR</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">vseproekty.org@yandex.ru</span><time datetime="2024-01-23">23 янв. 2024</time></span>
+      <span class="sent-subject">Fwd: (Без темы)</span><span class="sent-snippet">Сергей, пересылаю два варианта спецификации. В первом крепёж идёт в комплекте, во втором его нужно заказывать отдельно. Какой взять для расчёта?</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>С крепежом</span></span><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Без крепежа</span></span></span><span class="sent-demo"></span></span></summary><div class="sent-copy"><p>Сергей, пересылаю два варианта спецификации. В первом крепёж идёт в комплекте, во втором его нужно заказывать отдельно. Какой взять для расчёта?</p><p>Саша</p></div></details>
+</div>
+<div class="sent-group"><h2>Ноябрь 2023<small></small></h2>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#ec4051">O</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">osp22@r02.fssp.gov.ru</span><time datetime="2023-11-09">09 нояб. 2023</time></span>
+      <span class="sent-subject">Ходатайство от Салихова А.Ю.</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>ход-во от 09.11.2023</span></span></span></span></div></article>
+</div>
+<div class="sent-group"><h2>Октябрь 2023<small></small></h2>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#982f1d">P</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">priem@ombudsmanbiz.…</span><time datetime="2023-10-13">13 окт. 2023</time></span>
+      <span class="sent-subject">Жалоба от Салихова А.Ю.</span><span class="sent-snippet">К письму приложены файлы на Яндекс Диске: жалоба 10.10.2023.pdf …</span><span class="sent-files"><span class="sent-file"><span class="sent-ext cloud"><svg class="dsk" viewBox="0 0 117 80" fill="currentColor" aria-hidden="true">
+          <path d="M20 30C23 13 38 0 54 0C61 0 68 3 74 8C55 14 36 22 20 30Z"/>
+          <path fill-rule="evenodd" d="M0 67C3 48 36 27 65 19C88 13 110 12 115 21C123 34 104 54 78 65C53 78 22 84 7 77C2 75 0 71 0 67Z
+            M35 67C35 56 54 44 72 40C83 37 90 39 90 45C90 55 74 65 57 69C44 73 35 73 35 67Z"/>
+        </svg>PDF</span><span>жалоба 10.10.2023</span></span><span class="sent-file"><span class="sent-ext rar">RAR</span><span>Жалоба</span></span></span></span></div></article>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#982f1d">P</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">priem@ombudsmanbiz.…</span><time datetime="2023-10-10">10 окт. 2023</time></span>
+      <span class="sent-subject">(Без темы)</span><span class="sent-snippet">Во вложении жалоба, копии жалоб отправленных почтой РФ , ответов ни…</span><span class="sent-files"><span class="sent-file"><span class="sent-ext cloud"><svg class="dsk" viewBox="0 0 117 80" fill="currentColor" aria-hidden="true">
+          <path d="M20 30C23 13 38 0 54 0C61 0 68 3 74 8C55 14 36 22 20 30Z"/>
+          <path fill-rule="evenodd" d="M0 67C3 48 36 27 65 19C88 13 110 12 115 21C123 34 104 54 78 65C53 78 22 84 7 77C2 75 0 71 0 67Z
+            M35 67C35 56 54 44 72 40C83 37 90 39 90 45C90 55 74 65 57 69C44 73 35 73 35 67Z"/>
+        </svg>PDF</span><span>Копия квит об отправке</span></span><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>жалоба 10.10.2023</span></span></span></span></div></article>
+</div>
+<div class="sent-group"><h2>Июнь 2022<small></small></h2>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#4388f3">JU</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">julya-05@mail.ru, oreng…</span><time datetime="2022-06-05">05 июн. 2022</time></span>
+      <span class="sent-subject">Fwd:(Без темы)</span><span class="sent-snippet">Еще был контракт по &quot;Горняку&quot; и ямочный ремонт в Кугарчинском рай…</span><span class="sent-files"><span class="sent-file"><span class="sent-ext rar">RAR</span><span>Бурангулова 29</span></span><span class="sent-file"><span class="sent-ext rar">RAR</span><span>Октябрьская 2,4,6</span></span></span></span></div></article>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#4388f3">JU</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">julya-05@mail.ru, oreng…</span><time datetime="2022-06-05">05 июн. 2022</time></span>
+      <span class="sent-subject">(Без темы)</span><span class="sent-snippet">БЭСТ.rar (80137597)</span><span class="sent-files"><span class="sent-file"><span class="sent-ext cloud"><svg class="dsk" viewBox="0 0 117 80" fill="currentColor" aria-hidden="true">
+          <path d="M20 30C23 13 38 0 54 0C61 0 68 3 74 8C55 14 36 22 20 30Z"/>
+          <path fill-rule="evenodd" d="M0 67C3 48 36 27 65 19C88 13 110 12 115 21C123 34 104 54 78 65C53 78 22 84 7 77C2 75 0 71 0 67Z
+            M35 67C35 56 54 44 72 40C83 37 90 39 90 45C90 55 74 65 57 69C44 73 35 73 35 67Z"/>
+        </svg>RAR</span><span>БЭСТ</span></span></span></span></div></article>
+</div>
+<div class="sent-group"><h2>Декабрь 2021<small></small></h2>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#48afe8">ББ</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">БЭСТ БАШЭНЕРГОСТР…</span><time datetime="2021-12-23">23 дек. 2021</time></span>
+      <span class="sent-subject">Re:(Без темы)</span><span class="sent-count"><span>4</span></span></span></div></article>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#48afe8">ББ</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">БЭСТ БАШЭНЕРГОСТР…</span><time datetime="2021-12-23">23 дек. 2021</time></span>
+      <span class="sent-subject">Re:(Без темы)</span><span class="sent-count"><span>3</span></span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>беседка кп</span></span></span></span></div></article>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#aec900">AL</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">alexandr.salihov@yande…</span><time datetime="2021-12-23">23 дек. 2021</time></span>
+      <span class="sent-subject">Fwd:(Без темы)</span><span class="sent-count"><span>2</span></span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Форма+заявления</span></span></span></span></div></article>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#aec900">AL</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">alexandr.salihov@yande…</span><time datetime="2021-12-23">23 дек. 2021</time></span>
+      <span class="sent-subject">Fwd:(Без темы)</span><span class="sent-count"><span>2</span></span><span class="sent-files"><span class="sent-file"><span class="sent-ext cloud"><svg class="dsk" viewBox="0 0 117 80" fill="currentColor" aria-hidden="true">
+          <path d="M20 30C23 13 38 0 54 0C61 0 68 3 74 8C55 14 36 22 20 30Z"/>
+          <path fill-rule="evenodd" d="M0 67C3 48 36 27 65 19C88 13 110 12 115 21C123 34 104 54 78 65C53 78 22 84 7 77C2 75 0 71 0 67Z
+            M35 67C35 56 54 44 72 40C83 37 90 39 90 45C90 55 74 65 57 69C44 73 35 73 35 67Z"/>
+        </svg>PDF</span><span>тех паспорт</span></span><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>Форма+заявления</span></span></span></span></div></article>
+</div>
+<div class="sent-group"><h2>Ноябрь 2021<small></small></h2>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#e54548">DR</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">drsu_mrak@avtodor.rb…</span><time datetime="2021-11-01">01 нояб. 2021</time></span>
+      <span class="sent-subject">Fwd: спецификация</span><span class="sent-count"><span>4</span></span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>спец</span></span></span></span></div></article>
+</div>
+<div class="sent-group"><h2>Октябрь 2021<small></small></h2>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#e54548">DR</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">drsu_mrak@avtodor.rb…</span><time datetime="2021-10-27">27 окт. 2021</time></span>
+      <span class="sent-subject">Тема за краем скриншота</span></span></div></article>
+<article class="sent-item with-count sent-unread" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#48afe8">KU</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who"><i class="dot"></i>kum.best@yandex.ru</span><time datetime="2021-10-12">12 окт. 2021</time></span>
+      <span class="sent-subject">Fwd: договор</span><span class="sent-count"><span>4</span></span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>договор поставки с И…</span></span></span></span></div></article>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#aec900">AL</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">alexandr.salihov@yande…</span><time datetime="2021-10-01">01 окт. 2021</time></span>
+      <span class="sent-subject">(Без темы)</span><span class="sent-files"><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>ОТЕЦ</span></span><span class="sent-file"><span class="sent-ext pdf">PDF</span><span>ЖАЖДА</span></span></span></span></div></article>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#aec900">AL</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">alexandr.salihov@yande…</span><time datetime="2021-10-01">01 окт. 2021</time></span>
+      <span class="sent-subject">Re: Заказ № 5035 принят</span><span class="sent-count"><span>2</span></span></span></div></article>
+<article class="sent-item with-count" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#ffce34">ФШ</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">Фома Шахматы</span><time datetime="2021-10-01">01 окт. 2021</time></span>
+      <span class="sent-subject">Re: Ваш доступ к покупке</span><span class="sent-count"><span>2</span></span></span></div></article>
+</div>
+<div class="sent-group"><h2>Сентябрь 2021<small></small></h2>
+<article class="sent-item" data-source="screen"><div class="sent-line">
+    <span class="sent-avatar" style="background:#98a4bf">KU</span>
+    <span class="sent-body">
+      <span class="sent-heading"><span class="sent-who">kus52kumertau@yand…</span><time datetime="2021-09-23">23 сент. 2021</time></span>
+      <span class="sent-subject">Салихов А.Ю.</span><span class="sent-files sent-images"><span class="sent-file"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg><span>Фото 1</span></span><span class="sent-file"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg><span>Фото 2</span></span><span class="sent-file"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg><span>Фото 3</span></span><span class="sent-file"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg><span>Фото 4</span></span></span></span></div></article>
+</div>
+  </div>
+</section>
+
 <section class="screen" id="zip-view" hidden aria-labelledby="file-title">
   <header class="file-heading">
     <button id="close-preview" type="button" aria-label="Закрыть предпросмотр">
@@ -608,9 +884,9 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
   </div>
   <div class="tab">
     <span class="tab-icon">
-      <svg viewBox="0 0 24 24" role="img" aria-label="16">
+      <svg viewBox="0 0 24 24" role="img" aria-label="17">
         <path d="M6 1h12q2 0 2 2.5h1a2 2 0 0 1 2 2.6L21.5 12l1.5 5.9a2 2 0 0 1-2 2.6h-1q0 2.5-2 2.5H6q-2 0-2-2.5H3a2 2 0 0 1-2-2.6L2.5 12 1 6.1A2 2 0 0 1 3 3.5h1Q4 1 6 1Z"/>
-        <text x="12" y="17" fill="#373940" text-anchor="middle" font-size="13.5" font-weight="600">16</text>
+        <text x="12" y="17" fill="#373940" text-anchor="middle" font-size="13.5" font-weight="600">17</text>
       </svg>
     </span>Календарь
   </div>
@@ -683,7 +959,7 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
     <div class="mi sub" data-close>ватага</div>
     <div class="mi add" data-close><svg class="ico" viewBox="0 0 24 24" style="stroke:var(--sub)"><path d="M12 5v14M5 12h14"/></svg>Создать папку</div>
     </div>
-    <div class="mi" data-close><svg class="ico" viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3-8z"/></svg>Отправленные</div>
+    <div class="mi" id="menu-sent" data-go="sent" role="button" tabindex="0"><svg class="ico" viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3-8z"/></svg>Отправленные</div>
     <div class="mi" data-close><svg class="ico" viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>С вложениями</div>
     <div class="mi" id="menu-important" data-go="list" role="button" tabindex="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Важные</div>
     <div class="mi" data-close><svg class="ico" viewBox="0 0 24 24"><path d="M20 10.5V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h8.5"/><path d="m3.5 8.5 7.5 5.5 6-4.500"/><circle cx="19" cy="5" r="2.5" fill="var(--text)" stroke="none"/></svg>Непрочитанные</div>
@@ -718,13 +994,86 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
 (function(){
   var screens={inbox:document.getElementById('inbox'),list:document.getElementById('list'),mail:document.getElementById('mail')};
   var drawer=document.getElementById('drawer');
+  var sent = screens.sent = document.getElementById('sent');
+  var sentScroll = document.getElementById('sent-scroll');
+  var sentOffset = 0, mailOrigin = 'list';
+  var mailBack = document.getElementById('mail-back');
+  var sentSearch = document.getElementById('sent-search');
+  var searchButton = document.getElementById('sent-find');
+  var sentTitle = document.getElementById('sent-title');
+  var groups = Array.from(sent.querySelectorAll('.sent-group'));
+  function filterSent(){
+    var terms = sentSearch.value.trim().toLocaleLowerCase('ru').split(/\s+/);
+    var matched = 0;
+    groups.forEach(function(group){
+      var heading = group.querySelector('h2').textContent;
+      var found = 0;
+      group.querySelectorAll('.sent-item').forEach(function(row){
+        var when = row.querySelector('time').dateTime.split('-').reverse().join('.');
+        var txt = [heading,when,row.textContent].join(' ').toLocaleLowerCase('ru');
+        row.hidden = !terms.every(function(part){return txt.indexOf(part)!==-1;});
+        if(!row.hidden)found++;
+      });
+      group.hidden = !found;
+      matched+=found;
+    });
+    document.getElementById('sent-empty').hidden = !!matched;
+    sent.querySelector('.sent-footnote').hidden = !!sentSearch.value.trim();
+    sentScroll.scrollTop = 0;
+  }
+  function setSearch(open){
+    sentTitle.hidden = open;sentSearch.hidden = !open;
+    searchButton.setAttribute('aria-expanded',String(open));
+    searchButton.setAttribute('aria-label',open?'Закрыть поиск':'Поиск в отправленных');
+    searchButton.firstElementChild.hidden = open;
+    searchButton.lastElementChild.hidden = !open;
+    if(open)sentSearch.focus();
+    else {
+      if(sentSearch.value){sentSearch.value='';filterSent();}
+      searchButton.focus({preventScroll:true});
+    }
+  }
+  sentSearch.addEventListener('input',filterSent);
+  searchButton.addEventListener('click',function(){setSearch(sentSearch.hidden);});
+  function openFolder(control){
+    var back = control === mailBack;
+    var name = back ? mailOrigin : control.getAttribute('data-go');
+    var current = history.state || {};
+    var openingMail = name === 'mail';
+    if (openingMail) mailOrigin = sent.hidden ? 'list' : 'sent';
+    if (!sent.hidden) sentOffset = sentScroll.scrollTop;
+    try {
+      if (back && current.mailScreen === 'mail' && current.mailOrigin === mailOrigin && history.length > 1) {
+        history.back();
+        return;
+      }
+      if (openingMail) {
+        history.replaceState({mailScreen:mailOrigin, sentOffset:sentOffset}, '');
+        history.pushState({mailScreen:'mail', mailOrigin:mailOrigin, sentOffset:sentOffset}, '');
+      } else {
+        history.replaceState({mailScreen:name, sentOffset:sentOffset}, '');
+      }
+    } catch (error) {
+      // В локальном просмотрщике без доступа к истории работает стрелка в письме.
+      if (error.name !== 'SecurityError') throw error;
+    }
+    show(name);
+  }
   function show(name){
-    var mi=document.getElementById('menu-inbox'),mp=document.getElementById('menu-important');
-    if(mi&&mp){mi.classList.toggle('on',name==='inbox');mp.classList.toggle('on',name==='list'||name==='mail');}
+    var folder = name === 'mail' ? mailOrigin : name;
+    if (name === 'mail') {
+      mailBack.setAttribute('data-go',mailOrigin);
+      mailBack.setAttribute('href','#'+mailOrigin);
+      mailBack.setAttribute('aria-label', mailOrigin === 'sent' ? 'Назад в «Отправленные»' : 'Назад в «Важные»');
+    }
+    document.getElementById('menu-sent').classList.toggle('on',folder === 'sent');
+    document.getElementById('menu-inbox').classList.toggle('on',folder === 'inbox');
+    document.getElementById('menu-important').classList.toggle('on',folder === 'list');
     Object.keys(screens).forEach(function(k){
       var on=k===name; screens[k].hidden=!on; screens[k].classList.toggle('on',on);
     });
     closeMenu(); window.scrollTo(0,0);
+    if(name==='sent')sentScroll.scrollTop=sentOffset;
   }
   // Берём имя, размер и пиктограмму из письма. Архив при этом не загружается.
   var zip = document.getElementById('zip');
@@ -751,10 +1100,11 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
   function openPreview(control) {
     var state = {
       mailScreen:'preview', origin:screens.list.hidden ? 'mail' : 'list',
+      mailOrigin:mailOrigin, sentOffset:sentOffset,
       save:control.classList.contains('save'), scrollY:window.scrollY
     };
     try {
-      history.replaceState({mailScreen:state.origin}, '');
+      history.replaceState(Object.assign({},history.state,{mailScreen:state.origin}), '');
       history.pushState(state, '');
     } catch (error) {
       // В просмотрщиках локальных файлов может быть отключена история.
@@ -774,9 +1124,11 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
   }
   function restoreScreen(state){
     var name = state && state.mailScreen;
+    if(state && typeof state.sentOffset==='number')sentOffset=state.sentOffset;
+    if(name==='mail' || name==='preview')mailOrigin = state.mailOrigin==='sent' ? 'sent' : 'list';
     if (name === 'preview') previewState(state);
     else if (!preview.hidden && (!name || name === originScreen)) returnToOrigin();
-    else if (name === 'mail' || name === 'list' || name === 'inbox') show(name);
+    else if (name === 'mail' || name === 'list' || name === 'inbox' || name === 'sent') show(name);
   }
   window.addEventListener('popstate',function(e){restoreScreen(e.state);});
   closePreviewButton.addEventListener('click',closePreview);
@@ -792,14 +1144,7 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
     var g=e.target.closest('[data-go]');
     if (g) {
       e.preventDefault();
-      var screenName = g.getAttribute('data-go');
-      show(screenName);
-      try {
-        history.replaceState({mailScreen: screenName}, '');
-      } catch (error) {
-        // Некоторые просмотрщики локальных файлов ограничивают доступ к истории.
-        if (error.name !== 'SecurityError') throw error;
-      }
+      openFolder(g);
       return;
     }
     var f=e.target.closest('[data-fold]');
@@ -814,19 +1159,13 @@ main:has(#zip-view.on){min-height:100vh;min-height:100dvh;background:#000}
       e.preventDefault();e.target.closest('[data-preview]').click();
     }
     if(e.key==='Escape'){
-      if(info.open){info.open=false;info.querySelector('summary').focus();}
+      if(!sent.hidden && !sentSearch.hidden && !drawer.classList.contains('open'))setSearch(false);
+      else if(info.open){info.open=false;info.querySelector('summary').focus();}
       else if(!preview.hidden)closePreview();
       else closeMenu();
     }
   });
 })();
-</script>
-<script>
-  document.addEventListener('click', function () {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(function () {});
-    }
-  });
 </script>
 </body>
 </html>
